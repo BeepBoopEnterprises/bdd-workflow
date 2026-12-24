@@ -1,7 +1,7 @@
 # Evals & E2E tests
 
 The plugins are tested in two tiers. Tier 1 needs no API key and runs in CI on every push;
-Tier 2 runs real agent sessions and needs a key, so it runs nightly.
+Tier 2 runs real agent sessions and needs a key. Its nightly CI run is paused.
 
 ## Tier 1 — install-smoke (keyless, per-push)
 
@@ -36,8 +36,8 @@ fixture is never created and the case runs in an empty workspace.
 | `review-catches-violation` | bdd-flow | The review flags a planted spec violation |
 | `spec-first-enforcement` | bdd-flow | A change request yields a spec change first, with no source written |
 
-CI runs the Tier-2 cases nightly (`nightly-evals` job), gated behind the `ANTHROPIC_API_KEY` repo
-secret; they never run on fork pull requests.
+The nightly CI run of the Tier-2 cases (`nightly-evals` job) is paused. The keyed jobs are gated behind
+the `ANTHROPIC_API_KEY` repo secret and never run on fork pull requests.
 
 ## Grader types
 
