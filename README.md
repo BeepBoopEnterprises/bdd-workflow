@@ -163,7 +163,7 @@ blocks your session. Set `GHERKIN_KB_PATH` to a local copy, or run the manual bo
 
 Issues are welcome; pull requests are not accepted under this license (see
 [CONTRIBUTING.md](CONTRIBUTING.md)). Tests run in two tiers — a keyless install-smoke E2E on every
-push and real behavior evals nightly. See [docs/EVALS.md](docs/EVALS.md).
+push and real behavior evals (the nightly run is paused). See [docs/EVALS.md](docs/EVALS.md).
 
 ## License, warranty & affiliation
 

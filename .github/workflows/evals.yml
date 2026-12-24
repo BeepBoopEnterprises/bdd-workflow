@@ -2,15 +2,13 @@ name: evals
 
 # POC 1: `claude plugin validate` runs unauthenticated on stock ubuntu-latest, so it is safe on
 # fork pull_request (no secret to expose). `claude plugin eval` RUNS a real agent and needs
-# ANTHROPIC_API_KEY, so it must never run on fork pull_request — only on push / dispatch / schedule.
+# ANTHROPIC_API_KEY, so it must never run on fork pull_request — only on push / dispatch.
 
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "0 7 * * *"   # nightly
 
 permissions:
   contents: read
@@ -56,7 +54,9 @@ jobs:
           done
 
   nightly-evals:
-    # Full suite + ablation, LLM graders included. Nightly only.
+    # Full suite + ablation, LLM graders included. Paused: this workflow has no schedule trigger, so
+    # the job is skipped on every run. Restoring it needs an API key, a sandbox on the runner, and the
+    # schedule trigger.
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     env:
